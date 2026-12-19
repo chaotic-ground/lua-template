@@ -33,6 +33,6 @@ jobs:
       - uses: lumen-oss/gh-actions-lux@773ed71fc416002ea236b672563368154b7a00fa  # v1.0.2
         with:
           version: ${{ env.LUX_VERSION }}
-      - run: lx --lua-version "$LUA" test
+      - run: lx --verbose --lua-version "$LUA" test
         env:
           LUA: ${{ matrix.lua }}

@@ -39,11 +39,12 @@ jobs:
       - uses: lumen-oss/gh-actions-lux@773ed71fc416002ea236b672563368154b7a00fa  # v1.0.2
         with:
           version: ${{ env.LUX_VERSION }}
+      # A fresh tree per job: the Lux cache is shared across the matrix and may hold another job's Lua.
       - run: |
           if [ "$LUA" = jit ]; then
-            lx --lua-version jit test
+            lx --tree "$RUNNER_TEMP/lux-tree" --lua-version jit test
           else
-            lx --lua-dir "$PWD/.lua" --lua-version "$LUA" test
+            lx --tree "$RUNNER_TEMP/lux-tree" --lua-dir "$PWD/.lua" --lua-version "$LUA" test
           fi
         env:
           LUA: ${{ matrix.lua }}

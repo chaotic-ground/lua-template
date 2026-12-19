@@ -30,9 +30,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      # Lux builds PUC Lua without dlopen, so busted's C dependency (LuaFileSystem) can't load.
+      - if: matrix.lua != 'jit'
+        uses: leafo/gh-actions-lua@d84e7d61946edb679210088bc1378c099fde51fe  # v9.1.0
+        with:
+          luaVersion: ${{ matrix.lua }}
       - uses: lumen-oss/gh-actions-lux@773ed71fc416002ea236b672563368154b7a00fa  # v1.0.2
         with:
           version: ${{ env.LUX_VERSION }}
-      - run: lx --verbose --lua-version "$LUA" test
+      - run: |
+          if [ "$LUA" = jit ]; then
+            lx --lua-version jit test
+          else
+            lx --lua-dir "$PWD/.lua" --lua-version "$LUA" test
+          fi
         env:
           LUA: ${{ matrix.lua }}

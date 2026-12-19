@@ -17,7 +17,6 @@ type = "builtin"
 
 [test_dependencies]
 busted = ">=2.0.0"
-luafilesystem = ">=1.8.0"
 
 [test]
 type = "busted"

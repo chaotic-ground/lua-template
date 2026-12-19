@@ -35,6 +35,7 @@ jobs:
         uses: leafo/gh-actions-lua@d84e7d61946edb679210088bc1378c099fde51fe  # v9.1.0
         with:
           luaVersion: ${{ matrix.lua }}
+          buildCache: false
       - uses: lumen-oss/gh-actions-lux@773ed71fc416002ea236b672563368154b7a00fa  # v1.0.2
         with:
           version: ${{ env.LUX_VERSION }}
